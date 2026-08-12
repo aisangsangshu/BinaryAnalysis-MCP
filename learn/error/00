@@ -1,0 +1,31 @@
+2026-08-12 15:03:54.014 [info] [V2] Handling DeleteClient action, reason: server_disabled
+2026-08-12 15:03:54.758 [info] [V2] Handling CreateClient action
+2026-08-12 15:03:54.758 [info] [V2 FSM] connection:connect_start: conn=idle,auth=unknown -> conn=connecting,auth=unknown
+2026-08-12 15:03:54.824 [error] Traceback (most recent call last):
+  File "D:\binaryninja\BinaryAnalysis-MCP\server.py", line 3, in <module>
+ undefined
+2026-08-12 15:03:54.824 [error]     from app import mcp  # noqa: F401 �� used by tools via app.mcp
+    ^^^^^^^^^^^^^^^^^^^
+  File "D:\binaryninja\BinaryAnalysis-MCP\app.py", line 3, in <module>
+    from mcp.server.fastmcp import FastMCP
+ModuleNotFoundError: No module named 'mcp'
+ undefined
+2026-08-12 15:03:54.832 [warning] Connection failed: MCP error -32000: Connection closed
+2026-08-12 15:03:54.832 [warning] [V2 FSM] connection:connect_failure: conn=connecting,auth=unknown -> conn=failed,auth=unknown
+2026-08-12 15:03:54.833 [info] CreateClient completed, connected: false, statusType: error
+2026-08-12 15:25:30.247 [info] [V2] Handling DeleteClient action, reason: server_disabled
+2026-08-12 15:25:30.967 [info] [V2] Handling CreateClient action
+2026-08-12 15:25:30.967 [info] [V2 FSM] connection:connect_start: conn=idle,auth=unknown -> conn=connecting,auth=unknown
+2026-08-12 15:25:32.721 [error] Traceback (most recent call last):
+  File "D:\binaryninja\BinaryAnalysis-MCP\server.py", line 3, in <module>
+ undefined
+2026-08-12 15:25:32.721 [error]     from app import mcp  # noqa: F401 �� used by tools via app.mcp
+    ^^^^^^^^^^^^^^^^^^^
+  File "D:\binaryninja\BinaryAnalysis-MCP\app.py", line 3, in <module>
+ undefined
+2026-08-12 15:25:32.722 [error]     from mcp.server.fastmcp import FastMCP
+ModuleNotFoundError: No module named 'mcp.server.fastmcp'
+ undefined
+2026-08-12 15:25:32.920 [warning] Connection failed: MCP error -32000: Connection closed
+2026-08-12 15:25:32.920 [warning] [V2 FSM] connection:connect_failure: conn=connecting,auth=unknown -> conn=failed,auth=unknown
+2026-08-12 15:25:32.921 [info] CreateClient completed, connected: false, statusType: error

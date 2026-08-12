@@ -1,0 +1,57 @@
+是的，你的判断完全正确。
+
+`BinaryAnalysis-MCP` 项目无法运行，根本原因就是 `mcp` Python SDK 在 2026年7月28日**发布了具有重大变更的 v2.0.0 版本**。而 `BinaryAnalysis-MCP` 项目依赖的旧版 API 在新版本中已被移除，导致不兼容。
+
+### 问题根源：`fastmcp` 去哪了？
+
+`mcp` SDK 的 **v2.0.0 是一个彻底重构的版本**，其最大的变化之一就是**移除了 `mcp.server.fastmcp` 模块**。你遇到的 `ModuleNotFoundError: No module named 'mcp.server.fastmcp'` 错误，正是因为这个模块在 v2 中已经不存在了。
+
+*   **在 v1.x 中（`BinaryAnalysis-MCP` 所依赖的）**：使用 `from mcp.server.fastmcp import FastMCP`。
+*   **在 v2.x 中（你当前安装的）**：`FastMCP` 类被重命名为 `MCPServer`，并且移到了 `mcp.server` 模块下。你需要使用 `from mcp.server import MCPServer`。
+
+### 如何解决？
+
+你有两种方法可以解决这个问题：
+
+#### 方案一：锁定 v1.x 版本（推荐，最省事）
+
+这是最快、最安全的方法。通过给 `mcp` 包指定版本上限，强制安装兼容的 v1.x 版本。
+
+1.  **卸载当前版本**：
+    ```bash
+    pip uninstall mcp
+    ```
+
+2.  **重新安装 v1.x 最新版**：
+    ```bash
+    pip install "mcp>=1.28,<2"
+    ```
+    这个命令会安装 v1.x 的最新版本。
+
+3.  **（可选）更新 `requirements.txt`**：
+    为了防止以后再次出错，可以修改项目根目录下的 `requirements.txt` 文件，将内容改为：
+    ```
+    mcp[cli]>=1.28,<2
+    lief>=0.17.0
+    ```
+
+这样操作后，`from mcp.server.fastmcp import FastMCP` 就能正常工作了。
+
+#### 方案二：升级项目代码到 v2（需要修改源码）
+
+如果你想体验新版本，可以升级项目代码。但这需要修改 `app.py` 等源文件来适配 v2 的 API。例如，可能需要将：
+```python
+from mcp.server.fastmcp import FastMCP
+mcp = FastMCP("Demo")
+```
+修改为：
+```python
+from mcp.server import MCPServer
+mcp = MCPServer("Demo")
+```
+**请注意**：v2 的变更可能不止这一处，修改后可能还需要调整其他代码才能完全正常运行。此方案工作量更大，且并非所有项目都立即支持，因此**更推荐方案一**。
+
+### 总结
+你的问题根源在于 `mcp` 官方 SDK 的 v2 大版本更新破坏了向后兼容性。项目本身没有问题，只是它的依赖管理没有锁定版本，导致自动安装了不兼容的最新版。
+
+**建议直接采用方案一**，锁定 `mcp` 包到 v1.x 版本，这是最稳妥的解决办法。
